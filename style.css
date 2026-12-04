@@ -1,4 +1,5 @@
 
+
 * {
     box-sizing: border-box;
 }
@@ -6,35 +7,80 @@
 body {
     margin: 0;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: linear-gradient(160deg, #07152f, #172f55);
     color: white;
     font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px 0;
 }
 
 .panel {
     text-align: center;
-    padding: 35px;
+    padding: 28px 22px;
     width: 90%;
-    max-width: 380px;
+    max-width: 420px;
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 25px;
     backdrop-filter: blur(8px);
     z-index: 2;
+    margin: auto;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    margin-top: 10px;
+}
+
+p {
+    color: #dceaff;
 }
 
 button {
     background: #dceeff;
     color: #142b4b;
     border: none;
-    padding: 13px 25px;
+    padding: 12px 20px;
     border-radius: 20px;
     cursor: pointer;
     font-size: 16px;
+    margin: 6px;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    background: white;
 }
 
 input {
@@ -42,11 +88,42 @@ input {
     accent-color: #b8dcff;
 }
 
+.separator {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 25px 0;
+}
+
+.main-button {
+    width: 100%;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.game-card {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.back-button {
+    display: block;
+    width: 100%;
+    margin: 20px 0 0;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
 .snow-container {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+    z-index: 1;
 }
 
 .snowflake {
@@ -60,5 +137,194 @@ input {
 @keyframes fall {
     to {
         transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ЛОВИ СНЕЖИНКИ */
+
+#gameArea {
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    margin: 15px 0;
+}
+
+.catch-flake {
+    position: absolute;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    padding: 5px;
+    margin: 0;
+    animation: flakeFall linear forwards;
+}
+
+@keyframes flakeFall {
+    from {
+        transform: translateY(-35px);
+    }
+    to {
+        transform: translateY(280px);
+    }
+}
+
+/* ЁЛКА */
+
+.tree-area {
+    position: relative;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tree {
+    position: relative;
+    width: 190px;
+    height: 220px;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #168653;
+}
+
+.layer-one {
+    top: 0;
+    border-left-width: 45px;
+    border-right-width: 45px;
+    border-bottom-width: 80px;
+}
+
+.layer-two {
+    top: 48px;
+    border-left-width: 70px;
+    border-right-width: 70px;
+    border-bottom-width: 100px;
+}
+
+.layer-three {
+    top: 100px;
+    border-left-width: 95px;
+    border-right-width: 95px;
+    border-bottom-width: 120px;
+}
+
+.tree-trunk {
+    position: absolute;
+    top: 205px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 35px;
+    background: #82502d;
+}
+
+.tree-star {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    font-size: 30px;
+}
+
+.tree-decoration {
+    position: absolute;
+    z-index: 4;
+    font-size: 23px;
+    pointer-events: none;
+}
+
+.decorations {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.decorations button {
+    min-width: 48px;
+    padding: 9px;
+    font-size: 23px;
+}
+
+/* СНЕГОВИК */
+
+.snowman-area {
+    height: 290px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#snowmanHat {
+    font-size: 35px;
+    height: 38px;
+    z-index: 2;
+}
+
+.snowman-head {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #f3f8ff;
+    color: #182b42;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+}
+
+#snowmanNose {
+    font-size: 17px;
+}
+
+.snowman-body {
+    width: 145px;
+    height: 130px;
+    border-radius: 50%;
+    background: #f3f8ff;
+    color: #182b42;
+    margin-top: -5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+#snowmanScarf {
+    margin-bottom: 12px;
+}
+
+#snowmanButtons {
+    font-size: 20px;
+}
+
+@media (max-width: 400px) {
+    .panel {
+        padding: 22px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    button {
+        font-size: 15px;
     }
 }
