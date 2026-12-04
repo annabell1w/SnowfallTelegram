@@ -1,5 +1,4 @@
 
-
 * {
     box-sizing: border-box;
 }
@@ -142,120 +141,64 @@ input {
 
 /* ЛОВИ СНЕЖИНКИ */
 
+
+/* ЛОВИ СНЕЖИНКИ */
+
 #gameArea {
-    height: 260px;
+    height: 280px;
     position: relative;
     overflow: hidden;
     background: rgba(0,0,0,0.15);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 18px;
     margin: 15px 0;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .catch-flake {
     position: absolute;
-    border: none;
-    background: transparent;
-    font-size: 30px;
-    padding: 5px;
+    top: -55px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     margin: 0;
-    animation: flakeFall linear forwards;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 34px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    animation: catchFall 3s linear forwards;
 }
 
-@keyframes flakeFall {
+.catch-flake:active {
+    background: rgba(255,255,255,0.15);
+}
+
+@keyframes catchFall {
     from {
-        transform: translateY(-35px);
+        transform: translateY(0) rotate(0deg);
     }
     to {
-        transform: translateY(280px);
+        transform: translateY(350px) rotate(240deg);
     }
 }
 
-/* ЁЛКА */
+/* Удобное управление на телефоне */
 
-.tree-area {
-    position: relative;
-    height: 260px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.tree {
-    position: relative;
-    width: 190px;
-    height: 220px;
-}
-
-.tree-layer {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: solid transparent;
-    border-right: solid transparent;
-    border-bottom: solid #168653;
-}
-
-.layer-one {
-    top: 0;
-    border-left-width: 45px;
-    border-right-width: 45px;
-    border-bottom-width: 80px;
-}
-
-.layer-two {
-    top: 48px;
-    border-left-width: 70px;
-    border-right-width: 70px;
-    border-bottom-width: 100px;
-}
-
-.layer-three {
-    top: 100px;
-    border-left-width: 95px;
-    border-right-width: 95px;
-    border-bottom-width: 120px;
-}
-
-.tree-trunk {
-    position: absolute;
-    top: 205px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 35px;
-    background: #82502d;
-}
-
-.tree-star {
-    position: absolute;
-    top: 0;
-    z-index: 3;
-    font-size: 30px;
-}
-
-.tree-decoration {
-    position: absolute;
-    z-index: 4;
-    font-size: 23px;
-    pointer-events: none;
-}
-
-.decorations {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px;
-    margin: 12px 0;
-}
-
-.decorations button {
-    min-width: 48px;
-    padding: 9px;
-    font-size: 23px;
-}
 
 /* СНЕГОВИК */
 
