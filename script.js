@@ -1,3 +1,4 @@
+
 const snow = document.getElementById("snow");
 const toggle = document.getElementById("toggle");
 const amount = document.getElementById("amount");
@@ -77,6 +78,8 @@ document.querySelectorAll("[data-back]").forEach(button => {
 
 // ИГРА 1: ЛОВИ СНЕЖИНКИ
 
+// ИГРА 1: ЛОВИ СНЕЖИНКИ
+
 const gameArea = document.getElementById("gameArea");
 const scoreText = document.getElementById("score");
 const timerText = document.getElementById("timer");
@@ -84,7 +87,7 @@ const catchMessage = document.getElementById("catchMessage");
 const startCatch = document.getElementById("startCatch");
 
 let score = 0;
-let time = 30;
+let time = 60;
 let gameRunning = false;
 let timerInterval = null;
 let spawnInterval = null;
@@ -94,25 +97,36 @@ function spawnFlake() {
 
     const flake = document.createElement("button");
 
+    flake.type = "button";
     flake.className = "catch-flake";
     flake.textContent = "❄️";
+    flake.setAttribute("aria-label", "Поймать снежинку");
 
-    flake.style.left = Math.random() * 85 + "%";
-    flake.style.animationDuration = (1.8 + Math.random() * 1.5) + "s";
+    const maxLeft = Math.max(0, gameArea.clientWidth - 58);
 
-    flake.addEventListener("click", () => {
-        if (!gameRunning) return;
+    flake.style.left = Math.random() * maxLeft + "px";
+    flake.style.animationDuration =
+        (2.5 + Math.random() * 1.2) + "s";
+
+    // Ловим сразу при касании, а не ждём обычного клика
+    flake.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+
+        if (!gameRunning || flake.dataset.caught) return;
+
+        flake.dataset.caught = "true";
 
         score++;
         scoreText.textContent = score;
+
+        flake.remove();
+    });
+
+    flake.addEventListener("animationend", () => {
         flake.remove();
     });
 
     gameArea.appendChild(flake);
-
-    setTimeout(() => {
-        flake.remove();
-    }, 3500);
 }
 
 function stopCatch() {
@@ -122,43 +136,54 @@ function stopCatch() {
     clearInterval(spawnInterval);
 
     gameArea.innerHTML = "";
+    startCatch.disabled = false;
 }
 
 function finishCatch() {
-    stopCatch();
+    gameRunning = false;
+
+    clearInterval(timerInterval);
+    clearInterval(spawnInterval);
+
+    gameArea.innerHTML = "";
 
     catchMessage.textContent =
-        "🎉 Игра окончена! Ты поймал(а) " + score + " снежинок!";
+        "🎉 Отлично! Ты поймал(а) " + score + " снежинок!";
 
     startCatch.textContent = "Играть ещё раз";
+    startCatch.disabled = false;
 }
 
 startCatch.addEventListener("click", () => {
     stopCatch();
 
     score = 0;
-    time = 30;
+    time = 60;
     gameRunning = true;
 
     scoreText.textContent = score;
     timerText.textContent = time;
-    catchMessage.textContent = "Лови снежинки!";
-    startCatch.textContent = "Игра идёт...";
 
+    catchMessage.textContent = "❄️ Лови снежинки!";
+    startCatch.textContent = "Игра идёт...";
     startCatch.disabled = true;
 
-    spawnInterval = setInterval(spawnFlake, 500);
+    // Игровой снег работает независимо от обычного снега
+    spawnFlake();
+
+    spawnInterval = setInterval(spawnFlake, 550);
 
     timerInterval = setInterval(() => {
         time--;
+
         timerText.textContent = time;
 
         if (time <= 0) {
             finishCatch();
-            startCatch.disabled = false;
         }
     }, 1000);
 });
+
 
 // ИГРА 2: УКРАСЬ ЁЛКУ
 
