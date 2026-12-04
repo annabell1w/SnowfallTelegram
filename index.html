@@ -11,16 +11,144 @@
     <div class="snow-container" id="snow"></div>
 
     <main class="panel">
-        <h1>❄️ Snowfall</h1>
-        <p>Твоя маленькая зимняя атмосфера</p>
 
-        <button id="toggle">Выключить снег</button>
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section id="homeScreen" class="screen active">
+            <h1>❄️ Snowfall</h1>
+            <p>Твоя маленькая зимняя атмосфера</p>
 
-        <p>Количество снежинок</p>
-        <input type="range" id="amount" min="10" max="150" value="60">
+            <button id="toggle">Выключить снег</button>
 
-        <p>Скорость снега</p>
-        <input type="range" id="speed" min="2" max="15" value="6">
+            <p>Количество снежинок</p>
+            <input type="range" id="amount" min="10" max="150" value="60">
+
+            <p>Скорость снега</p>
+            <input type="range" id="speed" min="2" max="15" value="6">
+
+            <div class="separator"></div>
+
+            <h2>🎮 Мини-игры</h2>
+            <button id="openGames" class="main-button">
+                Играть
+            </button>
+        </section>
+
+        <!-- ВЫБОР ИГРЫ -->
+        <section id="gamesScreen" class="screen">
+            <h2>🎮 Зимние игры</h2>
+            <p>Выбери свою игру!</p>
+
+            <button class="game-card" data-game="catch">
+                ❄️ Лови снежинки
+            </button>
+
+            <button class="game-card" data-game="tree">
+                🎄 Укрась ёлку
+            </button>
+
+            <button class="game-card" data-game="snowman">
+                ⛄ Слепи снеговика
+            </button>
+
+            <button class="back-button" data-back="home">
+                ← Назад
+            </button>
+        </section>
+
+        <!-- ИГРА 1 -->
+        <section id="catchScreen" class="screen">
+            <h2>❄️ Лови снежинки</h2>
+
+            <p>Очки: <span id="score">0</span></p>
+            <p>Время: <span id="timer">30</span> сек.</p>
+
+            <div id="gameArea"></div>
+
+            <p id="catchMessage">Нажимай на снежинки!</p>
+
+            <button id="startCatch">Начать игру</button>
+
+            <button class="back-button" data-back="games">
+                ← К играм
+            </button>
+        </section>
+
+        <!-- ИГРА 2 -->
+        <section id="treeScreen" class="screen">
+            <h2>🎄 Укрась ёлку</h2>
+            <p>Выбирай украшения!</p>
+
+            <div class="tree-area">
+                <div class="tree-star">⭐</div>
+                <div class="tree" id="tree">
+                    <div class="tree-layer layer-one"></div>
+                    <div class="tree-layer layer-two"></div>
+                    <div class="tree-layer layer-three"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+            </div>
+
+            <div class="decorations">
+                <button class="decoration" data-decoration="🔴">🔴</button>
+                <button class="decoration" data-decoration="🔵">🔵</button>
+                <button class="decoration" data-decoration="🟡">🟡</button>
+                <button class="decoration" data-decoration="🎀">🎀</button>
+                <button class="decoration" data-decoration="✨">✨</button>
+                <button class="decoration" data-decoration="🎁">🎁</button>
+            </div>
+
+            <button id="clearTree">Очистить ёлку</button>
+
+            <button class="back-button" data-back="games">
+                ← К играм
+            </button>
+        </section>
+
+        <!-- ИГРА 3 -->
+        <section id="snowmanScreen" class="screen">
+            <h2>⛄ Слепи снеговика</h2>
+            <p>Выбирай украшения для снеговика!</p>
+
+            <div class="snowman-area">
+                <div id="snowmanHat">🎩</div>
+                <div class="snowman-head">
+                    <span id="snowmanEyes">👀</span>
+                    <span id="snowmanNose">🥕</span>
+                </div>
+                <div class="snowman-body">
+                    <span id="snowmanScarf">🧣</span>
+                    <span id="snowmanButtons">⚫</span>
+                </div>
+            </div>
+
+            <p>Шапка</p>
+            <div class="decorations">
+                <button data-part="hat" data-value="🎩">🎩</button>
+                <button data-part="hat" data-value="🎅">🎅</button>
+                <button data-part="hat" data-value="🪣">🪣</button>
+            </div>
+
+            <p>Шарф</p>
+            <div class="decorations">
+                <button data-part="scarf" data-value="🧣">🧣</button>
+                <button data-part="scarf" data-value="🎀">🎀</button>
+                <button data-part="scarf" data-value="🟣">🟣</button>
+            </div>
+
+            <p>Украшения</p>
+            <div class="decorations">
+                <button data-part="nose" data-value="🥕">🥕</button>
+                <button data-part="eyes" data-value="👀">👀</button>
+                <button data-part="buttons" data-value="⚫">⚫</button>
+            </div>
+
+            <button id="resetSnowman">Сбросить снеговика</button>
+
+            <button class="back-button" data-back="games">
+                ← К играм
+            </button>
+        </section>
+
     </main>
 
     <script src="script.js"></script>
