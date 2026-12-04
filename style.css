@@ -271,3 +271,26 @@ button {
         font-size: 15px;
     }
 }
+
+/* ЗОЛОТЫЕ СНЕЖИНКИ */
+
+.golden-flake {
+    color: #ffd700;
+    font-size: 38px;
+    filter: drop-shadow(0 0 8px #ffbf00);
+    animation-name: goldenFall;
+}
+
+@keyframes goldenFall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: translateY(175px) rotate(180deg) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(350px) rotate(360deg) scale(1);
+    }
+}
