@@ -92,32 +92,16 @@ let gameRunning = false;
 let timerInterval = null;
 let spawnInterval = null;
 
-function spawnFlake() {
-    if (!gameRunning) return;
+      flake.dataset.caught = "true";
 
-    const flake = document.createElement("button");
+        const points = isGolden ? 2 : 1;
 
-    flake.type = "button";
-    flake.className = "catch-flake";
-    flake.textContent = "❄️";
-    flake.setAttribute("aria-label", "Поймать снежинку");
-
-    const maxLeft = Math.max(0, gameArea.clientWidth - 58);
-
-    flake.style.left = Math.random() * maxLeft + "px";
-    flake.style.animationDuration =
-        (2.5 + Math.random() * 1.2) + "s";
-
-    // Ловим сразу при касании, а не ждём обычного клика
-    flake.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-
-        if (!gameRunning || flake.dataset.caught) return;
-
-        flake.dataset.caught = "true";
-
-        score++;
+        score += points;
         scoreText.textContent = score;
+
+        catchMessage.textContent = isGolden
+            ? "🌟 ЗОЛОТАЯ СНЕЖИНКА! +2 очка!"
+            : "❄️ +1 очко!";
 
         flake.remove();
     });
